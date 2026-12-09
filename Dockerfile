@@ -15,9 +15,8 @@ FROM eclipse-temurin:25-jre
 WORKDIR /app
 
 # Run as a non-root user that can only write to the uploads folder
-RUN useradd --system --no-create-home app \
-    && chown -R app:app /app
-RUN useradd --system --no-create-home app && mkdir uploads && chown app uploads
+RUN useradd --system --no-create-home app && chown -R app:app /app
+# RUN useradd --system --no-create-home app && mkdir uploads && chown app uploads
 COPY --from=build /build/target/*.jar app.jar
 USER app
 
